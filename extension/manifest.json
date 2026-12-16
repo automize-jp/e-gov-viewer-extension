@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "e-Gov Notice Downloader & Viewer",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "permissions": ["storage", "declarativeNetRequest", "alarms"],
+  "host_permissions": ["https://shinsei.e-gov.go.jp/*"],
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://shinsei.e-gov.go.jp/*"],
+      "js": ["content/page_bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://shinsei.e-gov.go.jp/*"],
+      "js": [
+        "lib/i18n.js",
+        "lib/zip_reader.js",
+        "lib/html_sanitizer.js",
+        "lib/xslt_engine.js",
+        "content/sidebar.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "e-Gov Notice Viewer",
+    "default_popup": "pages/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png"
+    }
+  }
+}

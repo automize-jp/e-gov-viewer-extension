@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "e-Govの電子送達・公文書ZIP/XML/XSL/CSVをブラウザ互換モードで直接取得し、サイドバーで即時プレビュー。",
+    "description": "Extension description shown in chrome://extensions and Chrome Web Store."
+  }
+}

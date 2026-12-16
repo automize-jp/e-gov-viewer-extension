@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "Tải và xem trực tiếp thông báo e-Gov (ZIP/XML/XSL/CSV) trong Sidebar Chrome với chế độ tương thích cổng e-Gov.",
+    "description": "Extension description shown in chrome://extensions and Chrome Web Store."
+  }
+}

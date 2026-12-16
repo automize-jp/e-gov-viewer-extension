@@ -1,0 +1,9 @@
+{
+  "name": "e-gov-viewer-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "e-Gov Notice Downloader & Viewer Chrome Extension",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

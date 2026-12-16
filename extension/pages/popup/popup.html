@@ -1,0 +1,135 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>e-Gov Notice Downloader &amp; Viewer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-brand">
+        <h1 id="popupTitle"></h1>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Popup navigation">
+        <button
+          id="tabBtnMain"
+          class="tab-btn active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panelMain"
+        ></button>
+        <button
+          id="tabBtnSettings"
+          class="tab-btn"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panelSettings"
+        ></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section
+        id="panelMain"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabBtnMain"
+      >
+        <div id="tabStatusCard" class="status-card">
+          <div class="status-main">
+            <span id="tabStatusDot" class="status-dot" aria-hidden="true"></span>
+            <div class="status-copy">
+              <div id="tabStatusText" class="status-title"></div>
+              <div id="hint" class="status-sub" hidden></div>
+            </div>
+          </div>
+          <button id="openEgovBtn" class="btn btn-compact btn-soft" type="button" hidden></button>
+        </div>
+
+        <div class="section-label" id="actionsTitle"></div>
+        <div class="actions">
+          <button id="toggleSidebarBtn" class="btn btn-primary" type="button"></button>
+          <button id="openViewerBtn" class="btn btn-secondary" type="button"></button>
+        </div>
+
+        <button id="uaSummaryRow" class="summary-row" type="button">
+          <span class="summary-left">
+            <span id="uaSummaryDot" class="status-dot" aria-hidden="true"></span>
+            <span id="uaSummaryLabel" class="summary-label"></span>
+          </span>
+          <span class="summary-right">
+            <span id="uaSummaryValue" class="summary-value"></span>
+            <span class="chevron" aria-hidden="true">&#8250;</span>
+          </span>
+        </button>
+      </section>
+
+      <section
+        id="panelSettings"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabBtnSettings"
+        hidden
+      >
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <div id="uaTitle" class="card-title"></div>
+              <span id="uaModeBadge" class="badge"></span>
+            </div>
+            <label class="switch" for="uaToggle">
+              <input type="checkbox" id="uaToggle" />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span id="uaToggleLabel" class="sr-only"></span>
+            </label>
+          </div>
+
+          <div class="ua-meta-row">
+            <div class="ua-meta-stack">
+              <div id="uaVersionMeta" class="meta"></div>
+              <div id="uaCheckedMeta" class="meta muted" hidden></div>
+            </div>
+            <button id="uaRefreshBtn" class="btn btn-compact btn-secondary" type="button"></button>
+          </div>
+
+          <div id="uaLastError" class="alert alert-warning" hidden></div>
+
+          <div class="ua-editor">
+            <div class="field-header">
+              <label for="uaInput" id="uaFieldLabel" class="field-label"></label>
+              <button id="uaCopyBtn" class="btn btn-ghost" type="button"></button>
+            </div>
+            <textarea
+              id="uaInput"
+              class="ua-textarea"
+              rows="3"
+              spellcheck="false"
+              autocomplete="off"
+            ></textarea>
+            <div id="uaCustomLockedHint" class="helper-note" hidden></div>
+            <div class="editor-actions">
+              <button id="uaSaveBtn" class="btn btn-compact btn-primary" type="button"></button>
+              <button id="uaDefaultBtn" class="btn btn-compact btn-secondary" type="button"></button>
+            </div>
+            <div id="uaFeedback" class="feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+
+        <div class="card row-card">
+          <label for="langSelect" id="langLabel" class="row-label"></label>
+          <select id="langSelect" class="select-input"></select>
+        </div>
+
+        <footer class="settings-footer">
+          <span id="extVersion"></span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="../../lib/i18n.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "Download and preview e-Gov ZIP, XML/XSL, and CSV notices directly in a Chrome sidebar with built-in portal compatibility.",
+    "description": "Extension description shown in chrome://extensions and Chrome Web Store."
+  }
+}

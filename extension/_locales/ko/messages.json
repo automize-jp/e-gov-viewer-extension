@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "내장 호환 모드로 e-Gov 전자통지 및 공문서(ZIP/XML/XSL/CSV)를 Chrome 사이드바에서 바로 다운로드·미리보기합니다.",
+    "description": "Extension description shown in chrome://extensions and Chrome Web Store."
+  }
+}

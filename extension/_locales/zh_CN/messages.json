@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "以内置兼容模式直接在 Chrome 侧边栏下载并预览 e-Gov 电子通知与公文（ZIP/XML/XSL/CSV）。",
+    "description": "Extension description shown in chrome://extensions and Chrome Web Store."
+  }
+}

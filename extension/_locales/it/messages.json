@@ -1,0 +1,6 @@
+{
+  "extDescription": {
+    "message": "Scarica e visualizza notifiche e-Gov (ZIP/XML/XSL/CSV) nella barra laterale di Chrome con compatibilità integrata.",
+    "description": "Extension description shown in chrome://extensions and Chrome Web Store."
+  }
+}
