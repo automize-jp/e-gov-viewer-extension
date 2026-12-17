@@ -45,6 +45,7 @@ test("i18n: all 8 languages define every required security & lifecycle key witho
     "btnViewRendered",
     "sigDisclaimer",
     "xsltUnsupportedWarn",
+    "popupCreditBy",
   ];
 
   for (const lang of SUPPORTED_LANGS) {
@@ -105,16 +106,31 @@ test("Manifest v1.0.0, icons, refactored paths, and HTML script/link references 
     "lib/html_sanitizer.js must load before lib/xslt_engine.js"
   );
 
-  // Verify relative script/link tags in popup.html and viewer.html resolve on disk
+  // Verify local script/link asset tags in popup.html and viewer.html resolve on disk
   for (const htmlRel of ["pages/popup/popup.html", "pages/viewer/viewer.html"]) {
     const htmlPath = path.join(EXT_DIR, htmlRel);
     const html = fs.readFileSync(htmlPath, "utf8");
-    const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+    const refs = [...html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/gi)].map((m) => m[1]);
     assert.ok(refs.length > 0);
     for (const ref of refs) {
+      assert.doesNotMatch(ref, /^https?:\/\//i, `Remote asset reference not allowed: ${ref} in ${htmlRel}`);
       const resolved = path.resolve(path.dirname(htmlPath), ref);
       assert.ok(fs.existsSync(resolved), `Broken asset reference ${ref} in ${htmlRel}`);
     }
+  }
+
+  // Verify popup credit links use safe external anchor attributes
+  const popupHtml = fs.readFileSync(path.join(EXT_DIR, "pages/popup/popup.html"), "utf8");
+  const anchorTags = [...popupHtml.matchAll(/<a\b[^>]*>/gi)].map((m) => m[0]);
+  const expectedCreditUrls = [
+    "https://automize.jp",
+    "https://github.com/automize-jp/e-gov-viewer-extension",
+  ];
+  for (const url of expectedCreditUrls) {
+    const tag = anchorTags.find((t) => t.includes(`href="${url}"`));
+    assert.ok(tag, `Missing popup credit link for ${url}`);
+    assert.match(tag, /\btarget="_blank"/);
+    assert.match(tag, /\brel="noopener noreferrer"/);
   }
 });
 

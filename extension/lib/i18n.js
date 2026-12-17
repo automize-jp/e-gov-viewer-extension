@@ -112,6 +112,7 @@
       popupUaLastErrorFetch: "Version check failed: {msg}",
       popupUaCustomLockedHint: "Custom UA active — version checks will not overwrite it.",
       popupVersionLabel: "Version {version}",
+      popupCreditBy: "by",
     },
     vi: {
       appTitle: "e-Gov Notice Viewer",
@@ -209,6 +210,7 @@
       popupUaLastErrorFetch: "Kiểm tra version lỗi: {msg}",
       popupUaCustomLockedHint: "Đang dùng UA tùy chỉnh — kiểm tra version sẽ không ghi đè.",
       popupVersionLabel: "Phiên bản {version}",
+      popupCreditBy: "Bởi",
     },
     ja: {
       appTitle: "e-Gov 通知ビューア",
@@ -306,6 +308,7 @@
       popupUaLastErrorFetch: "バージョン確認に失敗: {msg}",
       popupUaCustomLockedHint: "カスタム UA 有効中 — バージョン確認で上書きされません。",
       popupVersionLabel: "バージョン {version}",
+      popupCreditBy: "開発:",
     },
     cn: {
       appTitle: "e-Gov 通知查看器",
@@ -403,6 +406,7 @@
       popupUaLastErrorFetch: "检查版本失败: {msg}",
       popupUaCustomLockedHint: "自定义 UA 生效中 — 版本检查不会覆盖它。",
       popupVersionLabel: "版本 {version}",
+      popupCreditBy: "开发:",
     },
     kr: {
       appTitle: "e-Gov 통지 뷰어",
@@ -500,6 +504,7 @@
       popupUaLastErrorFetch: "버전 확인 실패: {msg}",
       popupUaCustomLockedHint: "사용자 지정 UA 사용 중 — 버전 확인 시 덮어쓰지 않습니다.",
       popupVersionLabel: "버전 {version}",
+      popupCreditBy: "제작:",
     },
     it: {
       appTitle: "e-Gov Notice Viewer",
@@ -597,6 +602,7 @@
       popupUaLastErrorFetch: "Verifica versione fallita: {msg}",
       popupUaCustomLockedHint: "UA personalizzato attivo — il controllo versione non lo sovrascriverà.",
       popupVersionLabel: "Versione {version}",
+      popupCreditBy: "di",
     },
     es: {
       appTitle: "e-Gov Notice Viewer",
@@ -694,6 +700,7 @@
       popupUaLastErrorFetch: "Error al comprobar versión: {msg}",
       popupUaCustomLockedHint: "UA personalizado activo — la comprobación de versión no lo sobrescribirá.",
       popupVersionLabel: "Versión {version}",
+      popupCreditBy: "por",
     },
     pt: {
       appTitle: "e-Gov Notice Viewer",
@@ -791,6 +798,7 @@
       popupUaLastErrorFetch: "Falha na verificação de versão: {msg}",
       popupUaCustomLockedHint: "UA personalizado ativo — a verificação de versão não o substituirá.",
       popupVersionLabel: "Versão {version}",
+      popupCreditBy: "por",
     },
   };
 

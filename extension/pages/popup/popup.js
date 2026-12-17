@@ -44,6 +44,7 @@
   const langLabel = document.getElementById("langLabel");
   const langSelect = document.getElementById("langSelect");
   const extVersionEl = document.getElementById("extVersion");
+  const creditByLabel = document.getElementById("creditByLabel");
 
   let activeTab = null;
   let currentPopupTab = "main";
@@ -253,6 +254,7 @@
     extVersionEl.textContent = manifestVersion
       ? i18n.t("popupVersionLabel", { version: manifestVersion })
       : "";
+    creditByLabel.textContent = i18n.t("popupCreditBy");
 
     renderTabStatus();
     renderUaStatus();
